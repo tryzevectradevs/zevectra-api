@@ -125,8 +125,26 @@
           },
           "401": {
             "description": "Unauthorized"
+          },
+          "409": {
+            "description": "Idempotency key conflicts with previous input"
+          },
+          "503": {
+            "description": "Simulation state could not be saved"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9._:-]{1,100}$"
+            },
+            "description": "Retry key, global to this simulation"
+          }
+        ]
       }
     },
     "/v1/reservations/{id}": {
