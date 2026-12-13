@@ -1,0 +1,16 @@
+{
+  "name": "zevectra-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "zevectra-core": "git+https://github.com/tryzevectradevs/zevectra-core.git#1266c184a442c4d99eaf09df2d7812426a4d5dcb"
+  }
+}
