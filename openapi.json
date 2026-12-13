@@ -27,7 +27,7 @@
         "properties": {
           "poolId": {
             "type": "string",
-            "const": "demo"
+            "pattern": "^[a-zA-Z0-9._:-]{1,100}$"
           },
           "amount": {
             "type": "string",
@@ -50,21 +50,6 @@
   ],
   "paths": {
     "/health": {
-      "get": {
-        "responses": {
-          "200": {
-            "description": "Simulation result"
-          },
-          "400": {
-            "description": "Invalid request"
-          },
-          "401": {
-            "description": "Unauthorized"
-          }
-        }
-      }
-    },
-    "/v1/pools/demo": {
       "get": {
         "responses": {
           "200": {
@@ -218,6 +203,37 @@
           },
           "401": {
             "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/pools": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "Simulated pool inventory"
+          }
+        }
+      }
+    },
+    "/v1/pools/{poolId}": {
+      "get": {
+        "parameters": [
+          {
+            "name": "poolId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Simulated pool capacity"
+          },
+          "400": {
+            "description": "Unknown pool or invalid request"
           }
         }
       }
