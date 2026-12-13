@@ -11,6 +11,6 @@
     "start": "node src/server.js"
   },
   "dependencies": {
-    "zevectra-core": "git+https://github.com/tryzevectradevs/zevectra-core.git#a529e917e678daf363c4bcf00464d47677a9197b"
+    "zevectra-core": "git+https://github.com/tryzevectradevs/zevectra-core.git#f4503537d05501d10be65df66ed8ecf798a970c2"
   }
 }
